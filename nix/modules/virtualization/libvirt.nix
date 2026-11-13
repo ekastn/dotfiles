@@ -1,14 +1,6 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
-  virtualisation.docker = {
-    enable = true;
-    autoPrune.enable = true;
-    daemon.settings = {
-      dns = [ "1.1.1.1" "8.8.8.8" ];
-    };
-  };
-
   virtualisation.libvirtd = {
     enable = true;
     qemu = {
@@ -25,7 +17,6 @@
     virt-viewer
     libguestfs
     virtio-win
-    docker-compose
   ];
 
   networking.firewall.trustedInterfaces = [ "virbr0" ];

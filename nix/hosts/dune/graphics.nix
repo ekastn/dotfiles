@@ -1,12 +1,7 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   boot.initrd.kernelModules = [ "i915" ];
-
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-  };
 
   hardware.graphics = {
     enable = true;

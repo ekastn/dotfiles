@@ -4,7 +4,7 @@
   services.kanata = {
     enable = true;
     keyboards.dune = {
-      configFile = ../../keyboard/vim.kbd;
+      configFile = ../../../keyboard/vim.kbd;
     };
   };
 

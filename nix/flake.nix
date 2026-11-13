@@ -9,11 +9,12 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     codex-desktop-linux.url = "github:ilysenko/codex-desktop-linux";
+    nix-flatpak.url = "github:gmodena/nix-flatpak";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, antigravity-nix, codex-desktop-linux }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, antigravity-nix, codex-desktop-linux, nix-flatpak }: {
     nixosConfigurations.dune = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit nixpkgs-unstable antigravity-nix codex-desktop-linux; };
+      specialArgs = { inherit nixpkgs-unstable antigravity-nix codex-desktop-linux nix-flatpak; };
       modules = [
         ./hosts/dune/default.nix
       ];
