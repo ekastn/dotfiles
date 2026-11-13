@@ -15,7 +15,6 @@ in
 
   environment.systemPackages = [
     unstable.t3code
-    pkgs.goose
     antigravity.google-antigravity-cli
     antigravity.default
   ];

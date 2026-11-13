@@ -26,6 +26,7 @@
     clang
     clang-tools
     sqlc
+    goose
     devenv
 
     # Postgres client (psql, pg_dump) – server only runs with services.postgresql.enable
