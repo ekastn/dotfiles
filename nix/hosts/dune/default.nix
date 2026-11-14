@@ -20,6 +20,7 @@
     ../../modules/bluetooth.nix
 
     ../../modules/desktop/plasma.nix
+    ../../modules/desktop/hyprland.nix
     ../../modules/desktop/ly.nix
     ../../modules/desktop/fonts.nix
     ../../modules/desktop/printing.nix

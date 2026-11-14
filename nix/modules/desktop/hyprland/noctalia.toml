@@ -1,0 +1,8 @@
+[shell]
+polkit_agent = true
+font_family = "Noto Sans"
+
+[theme]
+mode = "dark"
+source = "custom"
+custom_palette = "dune"

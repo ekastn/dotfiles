@@ -1,0 +1,20 @@
+{
+  "dark": {
+    "mPrimary": "#eb3131",
+    "mOnPrimary": "#ffffff",
+    "mSecondary": "#3daee9",
+    "mOnSecondary": "#1b1b1d",
+    "mTertiary": "#9c53c6",
+    "mOnTertiary": "#ffffff",
+    "mError": "#eb3131",
+    "mOnError": "#ffffff",
+    "mSurface": "#1b1b1d",
+    "mOnSurface": "#fcfdfd",
+    "mSurfaceVariant": "#323236",
+    "mOnSurfaceVariant": "#f2f3f3",
+    "mOutline": "#707070",
+    "mShadow": "#000000",
+    "mHover": "#27272a",
+    "mOnHover": "#fcfdfd"
+  }
+}
