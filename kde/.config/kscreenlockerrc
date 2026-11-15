@@ -1,4 +1,3 @@
 [Daemon]
-Autolock=false
-Timeout=0
+Timeout=30
 

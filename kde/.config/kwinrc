@@ -10,7 +10,7 @@ MouseTracking=2
 
 [NightColor]
 Mode=Constant
-NightTemperature=4400
+NightTemperature=4000
 
 [Plugins]
 blurEnabled=false

@@ -22,8 +22,6 @@ plugin=org.kde.plasma.kickoff
 
 [Containments][48][Applets][49][Configuration]
 
-[Containments][48][Applets][49][Configuration][ConfigDialog]
-
 [Containments][48][Applets][49][Configuration][General]
 favoritesPortedToKAstats=true
 icon=nix-snowflake
@@ -124,16 +122,13 @@ plugin=org.kde.plasma.digitalclock
 [Containments][48][Applets][66][Configuration]
 
 [Containments][48][Applets][66][Configuration][Appearance]
+fontWeight=400
 showDate=false
 use24hFormat=2
-
-[Containments][48][Applets][66][Configuration][ConfigDialog]
 
 [Containments][48][Applets][71]
 immutability=1
 plugin=org.kde.plasma.lock_logout
-
-[Containments][48][Applets][71][Configuration][ConfigDialog]
 
 [Containments][48][Applets][71][Configuration][General]
 actionsOrder=lockScreen,switchUser,requestShutDown,requestReboot,requestLogout,requestLogoutScreen,suspendToRam,suspendToDisk
@@ -149,8 +144,6 @@ CurrentPreset=org.kde.plasma.systemmonitor
 [Containments][48][Applets][72][Configuration][Appearance]
 chartFace=org.kde.ksysguard.textonly
 title=System Monitor
-
-[Containments][48][Applets][72][Configuration][ConfigDialog]
 
 [Containments][48][Applets][72][Configuration][SensorColors]
 cpu/all/averageFrequency=61,233,159
@@ -177,8 +170,6 @@ lowPrioritySensorIds=["os/system/uptime","os/system/prettyName","gpu/all/totalVr
 immutability=1
 plugin=org.kde.plasma.marginsseparator
 
-[Containments][48][Applets][76][Configuration][ConfigDialog]
-
 [Containments][48][Applets][82]
 immutability=1
 plugin=org.kde.plasma.taskmanager
@@ -195,8 +186,6 @@ plugin=com.mike.desktop
 
 [Containments][48][Applets][83][Configuration]
 
-[Containments][48][Applets][83][Configuration][ConfigDialog]
-
 [Containments][48][Applets][83][Configuration][General]
 indicatorStyle=Numbers
 scrollCyclic=true
@@ -209,19 +198,17 @@ numMargin=1
 numShowBg=false
 numShowBorder=false
 
-[Containments][48][General]
-AppletOrder=49;83;76;82;52;53;72;66;71
-
-[Containments][77]
-activityId=2cdbe3c9-0ab9-4073-96fe-d706fdc4cffc
-formfactor=0
+[Containments][48][Applets][87]
 immutability=1
-lastScreen=0
-location=0
-plugin=org.kde.plasma.folder
-wallpaperplugin=org.kde.image
+plugin=org.kde.plasma.colorpicker
 
-[Containments][77][Wallpaper][org.kde.image][General]
+[Containments][48][Applets][87][Configuration]
+
+[Containments][48][Applets][87][Configuration][General]
+history=#b2c7ab,#ff6831,#000000,#f3f5f1,#000000,#fe8019,#39fa00
+
+[Containments][48][General]
+AppletOrder=49;83;76;82;52;87;53;72;66;71
 
 [Containments][78]
 activityId=
@@ -236,8 +223,6 @@ wallpaperplugin=org.kde.image
 immutability=1
 plugin=org.kde.plasma.icontasks
 
-[Containments][78][Applets][79][Configuration][ConfigDialog]
-
 [Containments][78][Applets][79][Configuration][General]
 launchers=applications:systemsettings.desktop
 middleClickAction=None
@@ -247,14 +232,28 @@ sortingStrategy=2
 [Containments][78][General]
 AppletOrder=79
 
-[Containments][80]
-activityId=2cdbe3c9-0ab9-4073-96fe-d706fdc4cffc
+[Containments][85]
+activityId=f2618a07-a235-443a-ab9f-4ebcadf8b1ea
+formfactor=0
+immutability=1
+lastScreen=0
+location=0
+plugin=org.kde.desktopcontainment
+wallpaperplugin=org.kde.image
+
+[Containments][85][ConfigDialog]
+
+[Containments][85][General]
+sortDirsFirst=false
+
+[Containments][85][Wallpaper][org.kde.image][General]
+
+[Containments][86]
+activityId=f2618a07-a235-443a-ab9f-4ebcadf8b1ea
 formfactor=0
 immutability=1
 lastScreen=0
 location=0
 plugin=org.kde.plasma.folder
 wallpaperplugin=org.kde.image
-
-[Containments][80][Wallpaper][org.kde.image][General]
 

@@ -1,12 +1,13 @@
 [DetailsMode]
-PreviewSize=80
+PreviewSize=96
 
 [General]
+LockPanels=false
 OpenExternallyCalledFolderInNewTab=true
 Version=202
 
 [IconsMode]
-PreviewSize=112
+PreviewSize=192
 
 [KFileDialog Settings]
 Places Icons Auto-resize=false

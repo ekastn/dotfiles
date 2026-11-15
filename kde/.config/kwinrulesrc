@@ -6,6 +6,18 @@ wmclass=.*
 wmclasscomplete=true
 wmclassmatch=3
 
+[9c4c923a-42f8-4ee5-9c82-410f2840d317]
+Description=Wispr Flow Status overlay
+above=true
+aboverule=2
+acceptfocus=true
+acceptfocusrule=2
+desktops=
+desktopsrule=2
+skiptaskbarrule=2
+title=Status
+titlematch=1
+
 [General]
-count=1
-rules=449b84a5-3140-4116-9822-56107f6700e9
+count=2
+rules=449b84a5-3140-4116-9822-56107f6700e9,9c4c923a-42f8-4ee5-9c82-410f2840d317

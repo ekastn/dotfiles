@@ -1,9 +1,30 @@
 [Added Associations]
-x-scheme-handler/codex=codex-desktop.desktop;chatgpt.desktop;
+application/vnd.appimage=it.mijorus.gearlever.desktop;
+audio/vnd.wave=org.audacityteam.Audacity.desktop;
+video/mp4=vlc.desktop;mpv.desktop;
+video/x-matroska=vlc.desktop;
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/codex=chatgpt.desktop;codex-desktop.desktop;
+x-scheme-handler/figma=figma-linux.desktop;
 x-scheme-handler/http=vivaldi-stable.desktop;
 x-scheme-handler/https=vivaldi-stable.desktop;
+x-scheme-handler/lens=lens.desktop;
+x-scheme-handler/obsidian=obsidian.desktop;md.Obsidian.desktop;
+x-scheme-handler/soundly=soundly-url-handler.desktop;
+x-scheme-handler/wispr-flow=wispr-flow.desktop;
 
 [Default Applications]
-x-scheme-handler/codex=codex-desktop.desktop
+application/vnd.appimage=it.mijorus.gearlever.desktop;
+audio/vnd.wave=org.audacityteam.Audacity.desktop;
+video/mp4=vlc.desktop;
+video/x-matroska=vlc.desktop;
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/codex=chatgpt.desktop
+x-scheme-handler/figma=figma-linux.desktop
 x-scheme-handler/http=vivaldi-stable.desktop;
 x-scheme-handler/https=vivaldi-stable.desktop;
+x-scheme-handler/lens=lens.desktop
+x-scheme-handler/obsidian=obsidian.desktop
+x-scheme-handler/soundly=soundly-url-handler.desktop
+x-scheme-handler/t3code=com.t3tools.T3Code.desktop
+x-scheme-handler/wispr-flow=wispr-flow.desktop

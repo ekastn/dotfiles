@@ -1,8 +1,17 @@
 [Annotations]
-annotationToolType=11
+rectangleFillColor=255,0,0,0
+rectangleStrokeColor=255,0,0
+textFont=Noto Sans,14,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+textFontColor=255,255,255
 
 [ImageSave]
 translatedScreenshotsFolder=Screenshots
 
 [VideoSave]
 translatedScreencastsFolder=Screencasts
+
+[ViewerWindow]
+1600x900 screen: Height=570
+1600x900 screen: Width=839
+1600x900 screen: Window-Maximized=true
+1920x1080 screen: Window-Maximized=true

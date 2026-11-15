@@ -3,8 +3,7 @@ DimDisplayIdleTimeoutSec=1800
 TurnOffDisplayIdleTimeoutSec=2400
 
 [AC][SuspendAndShutdown]
-AutoSuspendAction=0
-AutoSuspendIdleTimeoutSec=1800
+AutoSuspendIdleTimeoutSec=3600
 InhibitLidActionWhenExternalMonitorPresent=false
 
 [Battery][Display]
