@@ -6,6 +6,7 @@
     ./boot.nix
     ./graphics.nix
     ./audio-quirk.nix
+    ./battery.nix
     ./kanata.nix
     ./display.nix
 
