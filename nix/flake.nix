@@ -10,11 +10,15 @@
     };
     codex-desktop-linux.url = "github:ilysenko/codex-desktop-linux";
     nix-flatpak.url = "github:gmodena/nix-flatpak";
+    ilya-fedin = {
+      url = "github:ilya-fedin/nur-repository";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, antigravity-nix, codex-desktop-linux, nix-flatpak }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, antigravity-nix, codex-desktop-linux, nix-flatpak, ilya-fedin }: {
     nixosConfigurations.dune = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit nixpkgs-unstable antigravity-nix codex-desktop-linux nix-flatpak; };
+      specialArgs = { inherit nixpkgs-unstable antigravity-nix codex-desktop-linux nix-flatpak ilya-fedin; };
       modules = [
         ./hosts/dune/default.nix
       ];
