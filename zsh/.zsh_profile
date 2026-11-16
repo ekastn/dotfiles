@@ -8,6 +8,9 @@ export PATH="$PNPM_HOME/bin:$PNPM_HOME:$PATH"
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
+# Pi
+export PATH="/home/heaven/.pi/agent/bin:$PATH"
+
 export EDITOR="nvim"
 export TERMINAL="ghostty"
 
