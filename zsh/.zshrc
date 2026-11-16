@@ -13,6 +13,9 @@ set -o vi
 autoload -U compinit
 compinit -i
 
+source ~/.zsh_profile
+source ~/.zsh_personal
+
 source <(fzf --zsh)
 source <(kubectl completion zsh)
 eval "$(atuin init zsh --disable-up-arrow)"
@@ -21,6 +24,3 @@ eval "$(zoxide init zsh)"
 eval "$(workmux completions zsh)"
 command -v direnv >/dev/null && eval "$(direnv hook zsh)"
 autoload -Uz compinit && compinit -C
-
-source ~/.zsh_profile
-source ~/.zsh_personal
