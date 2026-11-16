@@ -3,15 +3,15 @@
 )
 
 (defsrc
-  ralt h j k l
+  caps ralt h j k l
 )
 
 (deflayer base
-  @arrow-layer h j k l
+  lmet @arrow-layer h j k l
 )
 
 (deflayer arrow-layer
-  _ left down up right
+  lmet _ left down up right
 )
 
 (defalias
