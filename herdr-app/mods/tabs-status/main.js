@@ -49,10 +49,35 @@ export default class Tabs extends View {
           const cur = all.find((s) => s.active)?.id ?? null;
           const prev = this.spaceMru.find((id) => id !== cur && live.has(id));
           if (prev) run("space.select", { id: prev });
+        } else if (cmd === "toggle-files") {
+          this.togglePanel("files");
+        } else if (cmd === "toggle-changes") {
+          this.togglePanel("smart-git");
+        } else if (cmd === "sidebar-spaces") {
+          this.selectSidebarTab("spaces");
+        } else if (cmd === "sidebar-inbox") {
+          this.selectSidebarTab("inbox");
+        } else if (cmd === "sidebar-usage") {
+          this.selectSidebarTab("t3-limits");
         }
         cx.notify();
       }
     });
+  }
+
+  selectSidebarTab(child) {
+    if (find(layout(), "sidebar")?.hidden) run("layout.show", { id: "sidebar" });
+    run("layout.select", { stack: "sidebar-stack", child });
+  }
+
+  togglePanel(id) {
+    const root = layout(), panel = find(root, "panel"), body = find(root, "panel-body");
+    const on = panel && !panel.hidden && body?.active === id;
+    if (on) run("layout.hide", { id: "panel" });
+    else {
+      run("layout.select", { stack: "panel-body", child: id });
+      run("layout.show", { id: "panel" });
+    }
   }
 
   trackSpace(all, space) {
@@ -177,7 +202,7 @@ export default class Tabs extends View {
     const panel = find(root, "panel"), body = find(root, "panel-body");
     const enabled = shared("workspace.panels") ?? ["files", "changes"];
     const panelIds = body?.children?.map((c) => c.id) ?? [];
-    const syncEnabled = [...new Set([...enabled, ...panelIds.filter((id) => id === "pull-requests" || id === "issues" || id === "ci")])];
+    const syncEnabled = [...new Set([...enabled, ...panelIds.filter((id) => id === "smart-git" || id === "pull-requests" || id === "issues" || id === "ci")])];
     this.syncPanel(space, panel, body, syncEnabled);
     const panelButton = (id, label, icon) => {
       const on = panel && !panel.hidden && body?.active === id;
@@ -185,10 +210,8 @@ export default class Tabs extends View {
         .border_l(1).border_color(t.border)
         .text_size(11.5).bg(on ? t.selected : t.chrome).text_color(on ? t.foreground : t.muted)
         .hover(s => s.bg(t.hover).text_color(t.foreground)).on_mouse_down("left", stop)
-        .on_click(() => {
-          if (on) run("layout.hide", { id: "panel" });
-          else { run("layout.select", { stack: "panel-body", child: id }); run("layout.show", { id: "panel" }); }
-        }).child(svg(icon).size(12)).child(label);
+        .on_click(() => this.togglePanel(id))
+        .child(svg(icon).size(12)).child(label);
     };
     const machineText = space?.machine ?? "local";
     return h_flex().size_full().min_w(0).pl(lightsPadding).items_stretch().bg(t.chrome)
@@ -210,7 +233,8 @@ export default class Tabs extends View {
           .when(Boolean(space?.branch), el => el.child(div().text_color(inactiveTabColor).child("·")).child(div().max_w(150).truncate().text_color(t.muted).child(space.branch))),
       )
       .when(enabled.includes("files"), el => el.child(panelButton("files", "Files", "mods/files/file.svg")))
-      .when(enabled.includes("changes"), el => el.child(panelButton("changes", "Changes", "mods/changes/changes.svg")))
+      .when(enabled.includes("changes") && panelIds.includes("changes"), el => el.child(panelButton("changes", "Changes", "mods/changes/changes.svg")))
+      .when(panelIds.includes("smart-git"), el => el.child(panelButton("smart-git", "Changes", "mods/workspace-chrome/git-branch.svg")))
       .when(panelIds.includes("pull-requests"), el => el.child(panelButton("pull-requests", "PRs", "mods/branch-pr/icons/pull-request.svg")))
       .when(panelIds.includes("issues"), el => el.child(panelButton("issues", "Issues", "mods/branch-issue/icons/issue.svg")))
       .when(panelIds.includes("ci"), el => el.child(panelButton("ci", "CI", "mods/ci-dash/ci.svg")))

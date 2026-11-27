@@ -137,10 +137,10 @@
                       }
                     },
                     {
-                      "id": "changes",
+                      "id": "smart-git",
                       "type": "block",
                       "content": {
-                        "mod": "better-changes"
+                        "mod": "smart-git"
                       }
                     },
                     {
