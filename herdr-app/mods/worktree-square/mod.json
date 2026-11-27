@@ -1,0 +1,11 @@
+{
+  "place": "none",
+  "overlay": {
+    "kind": "dialog",
+    "frame": "none"
+  },
+  "cloned_from": {
+    "name": "worktree",
+    "version": "0.1.18"
+  }
+}

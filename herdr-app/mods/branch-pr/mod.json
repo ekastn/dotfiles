@@ -1,0 +1,7 @@
+{
+  "$schema": "./mod.schema.json",
+  "version": "2.6.0",
+  "place": "none",
+  "focusable": true,
+  "title": "Branch PR"
+}

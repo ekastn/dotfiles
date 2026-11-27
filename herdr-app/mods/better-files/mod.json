@@ -1,0 +1,7 @@
+{
+  "$schema": "./mod.schema.json",
+  "version": "1.7.0",
+  "place": "none",
+  "focusable": true,
+  "title": "Better Files"
+}

@@ -1,0 +1,13 @@
+{
+  "place": "none",
+  "overlay": {
+    "kind": "popup",
+    "width": 220,
+    "height": 260,
+    "frame": "none"
+  },
+  "cloned_from": {
+    "name": "menu",
+    "version": "0.1.18"
+  }
+}

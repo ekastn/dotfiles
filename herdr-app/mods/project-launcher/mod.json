@@ -1,0 +1,44 @@
+{
+  "place": "none",
+  "title": "Project launcher",
+  "overlay": {
+    "kind": "popup",
+    "at": "top",
+    "offset": 40,
+    "width": 680,
+    "height": 0.8,
+    "frame": "none"
+  },
+  "palette": [
+    {
+      "title": "Project launcher",
+      "command": "mod.open",
+      "args": { "name": "project-launcher" },
+      "words": "sessionizer projects folder space"
+    }
+  ],
+  "settings": {
+    "dirs": {
+      "default": [
+        "",
+        "Documents",
+        "personal",
+        "personal/studs",
+        "personal/labs",
+        "personal/dev",
+        "personal/repos",
+        "Public",
+        "Public/repos",
+        "projects",
+        "src",
+        "code",
+        "work"
+      ],
+      "machines": {
+        "azkabun": ["~", "~/docker", "~/notes", "~/projects", "~/labs"],
+        "gc-lab01-uswest1": ["~", "~/docker"],
+        "inc-core": ["~", "~/docker", "~/app"]
+      }
+    }
+  }
+}

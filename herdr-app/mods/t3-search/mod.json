@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "T3 Thread Search",
+  "overlay": { "kind": "dialog", "width": 640, "height": 460, "frame": "none" },
+  "palette": [
+    { "title": "Search T3 Code threads", "command": "mod.open", "args": { "name": "t3-search" }, "words": "t3 threads search fts" }
+  ]
+}

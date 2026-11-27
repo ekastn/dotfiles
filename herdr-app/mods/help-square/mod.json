@@ -1,0 +1,14 @@
+{
+  "place": "none",
+  "title": "Keybinds",
+  "overlay": {
+    "kind": "dialog",
+    "width": 600,
+    "height": 500,
+    "frame": "none"
+  },
+  "cloned_from": {
+    "name": "help",
+    "version": "0.1.18"
+  }
+}

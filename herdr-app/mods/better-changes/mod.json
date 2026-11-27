@@ -1,0 +1,14 @@
+{
+  "$schema": "./mod.schema.json",
+  "version": "2.7.0",
+  "place": "none",
+  "focusable": true,
+  "size": 368,
+  "title": "Better Changes",
+  "overlay": {
+    "kind": "popup",
+    "width": 1,
+    "height": 1,
+    "frame": "none"
+  }
+}
