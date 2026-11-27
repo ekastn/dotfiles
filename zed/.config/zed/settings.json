@@ -51,6 +51,13 @@
   },
   "theme_overrides": {
     "Noctalia Dark": {
+      "elevated_surface.background": "#1c1614ff",
+      "element.hover": "#2b221eff",
+      "element.selected": "#3b2e28ff",
+      "ghost_element.hover": "#2b221eff",
+      "ghost_element.selected": "#3b2e28ff",
+      "text.muted": "#e5d6cfff",
+      "icon.muted": "#e5d6cfff",
       "ignored": "#8f827bff",
       "players": [
         {
@@ -58,7 +65,17 @@
           "background": "#564a1680",
           "selection": "#75621e88"
         }
-      ]
+      ],
+      "syntax": {
+        "comment": {
+          "color": "#928374ff",
+          "font_style": "italic"
+        },
+        "comment.doc": {
+          "color": "#928374ff",
+          "font_style": "italic"
+        }
+      }
     },
     "Gruvbox Dark Hard": {
       "accents": [
