@@ -1,0 +1,87 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "restore_on_startup": "launchpad",
+  "cli_default_open_behavior": "new_window",
+  "tabs": {
+    "git_status": false
+  },
+  "tab_bar": {
+    "show_tab_bar_buttons": true,
+    "show": false
+  },
+  "title_bar": {
+    "show_user_menu": true,
+    "show_project_items": true,
+    "show_branch_status_icon": false
+  },
+  "status_bar": {
+    "cursor_position_button": true,
+    "active_language_button": true
+  },
+  "project_panel": {
+    "button": true
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false
+  },
+  "session": {
+    "trust_all_worktrees": false
+  },
+  "vim_mode": true,
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
+  "ui_font_size": 18.0,
+  "buffer_font_size": 16.0,
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Noctalia Dark"
+  },
+  "theme_overrides": {
+    "Noctalia Dark": {
+      "ignored": "#8f827bff",
+      "players": [
+        {
+          "cursor": "#ffdd33ff",
+          "background": "#564a1680",
+          "selection": "#75621e88"
+        }
+      ]
+    },
+    "Gruvbox Dark Hard": {
+      "accents": [
+        "#cc241dff",
+        "#98971aff",
+        "#d79921ff",
+        "#458588ff",
+        "#b16286ff",
+        "#689d6aff",
+        "#d65d0eff"
+      ],
+      "elevated_surface.background": "#262423FF",
+      "surface.background": "#262423FF",
+      "background": "#262423FF",
+      "status_bar.background": "#1C1818FF",
+      "title_bar.background": "#1C1818FF",
+      "tab_bar.background": "#262423FF",
+      "tab.inactive_background": "#262423FF",
+      "panel.background": "#262423FF",
+      "editor.subheader.background": "#262423FF",
+      "editor.highlighted_line.background": "#262423FF",
+      "panel.overlay_background": "#262423FF",
+      "panel.overlay_hover": "#1C1818FF"
+    }
+  },
+}
