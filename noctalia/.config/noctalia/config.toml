@@ -1,0 +1,346 @@
+[audio]
+enable_screenshot_sounds = false
+enable_volume_sounds = false
+
+[bar.default]
+capsule_radius = 2
+center = []
+compositor_blur = false
+end = [ "media", "tray", "group:g1", "group:g3" ]
+margin_ends = 0
+panel_overlap = 0
+radius = 0
+shadow = false
+start = [ "launcher", "workspaces", "spacer_2", "active_window" ]
+thickness = 28
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g1"
+    members = [ "beszel", "kuma-status", "mini-docker", "cpu", "ram", "temp", "battery" ]
+    opacity = 1.0
+    padding = 6.0
+    widget_spacing = 8
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g3"
+    members = [
+        "widget",
+        "clipboard",
+        "bluetooth",
+        "input_volume",
+        "volume",
+        "brightness",
+        "network",
+        "control-center",
+        "caffeine",
+        "notifications",
+        "clock",
+        "session"
+    ]
+    opacity = 1.0
+    padding = 6.0
+
+[battery]
+warning_threshold = 15
+
+[control_center]
+width = 730
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
+[dock]
+auto_hide = true
+background_opacity = 0.76999998278915882
+compositor_blur = false
+enabled = true
+icon_size = 30
+launcher_custom_image = "/run/current-system/sw/share/icons/hicolor/scalable/apps/nix-snowflake.svg"
+reserve_space = false
+shadow = false
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+pre_action_fade_seconds = 15
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = true
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 660.0
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@HDMI-A-2", "lockscreen-login-box@FALLBACK" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@FALLBACK"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "FALLBACK"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@FALLBACK".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-2"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 768.0
+    cy = 645.60003662109375
+    output = "eDP-1"
+    placement_height = 864.0
+    placement_width = 1536.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[plugin_settings."8bury/mini-docker"]
+manager_placement = "attached"
+manager_position = "auto"
+
+[plugin_settings."heaven/beszel"]
+bar_glyph = "device-heart-monitor"
+email = "dune@homelab.local"
+hub_url = "http://100.96.128.110:9021"
+password_file = "~/.config/noctalia/beszel-password"
+refresh_seconds = 3000
+
+[plugin_settings."nightwatch75/kuma-status"]
+api_key_file = "/home/heaven/.config/kuma-status/api-key"
+groups_on_open = "collapsed"
+insecure_tls = true
+kuma_url = "https://uptime.ekastn.dev/"
+panel_placement = "attached"
+refresh_seconds = 3000
+
+[plugin_settings."oldirtty/color_picker"]
+panel_open_near_click = true
+panel_placement = "attached"
+panel_position = "top_right"
+
+[plugin_settings."omerfuyar/overview"]
+panel_open_near_click = false
+
+[plugins]
+enabled = [
+    "mellotanica/launcher-pass",
+    "8bury/mini-docker",
+    "nightwatch75/kuma-status",
+    "oldirtty/color_picker",
+    "omerfuyar/overview",
+    "heaven/beszel"
+]
+
+[shell]
+corner_radius_scale = 0.0
+font_family = "JetBrainsMono Nerd Font"
+polkit_agent = true
+show_close_buttons = false
+
+    [shell.animation]
+    enabled = false
+    speed = 0.10000000149011612
+
+    [shell.launcher]
+    category_icons_only = true
+    layout = "simple"
+    show_app_actions = true
+
+        [shell.launcher.providers.emoji]
+        global = false
+
+    [shell.panel]
+    control_center_placement = "floating"
+
+    [shell.screenshot]
+    annotate = true
+    close_on_copy = false
+    close_on_save = false
+    confirm_region = true
+    directory = "/home/heaven/Pictures/Screenshots"
+    remember_last_region = true
+    skip_annotate_on_copy_save = true
+
+    [shell.window_switcher]
+    mru = true
+    style = "compact"
+
+[theme]
+builtin = "Gruvbox"
+community_palette = "Vesper"
+custom_palette = "dune"
+mode = "dark"
+source = "custom"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "hyprland", "kcolorscheme", "qt" ]
+    community_ids = [ "discord", "zed", "steam", "fastfetch", "herdr-app" ]
+
+[wallpaper.default]
+path = "/home/heaven/Pictures/walls/beksinksi2.jpg"
+
+[wallpaper.last]
+path = "/home/heaven/Pictures/walls/beksinksi2.jpg"
+
+[wallpaper.monitors.HDMI-A-2]
+path = "/home/heaven/Pictures/walls/beksinksi2.jpg"
+
+[wallpaper.monitors.eDP-1]
+path = "/home/heaven/Pictures/wallpapers/Street-2.png"
+
+[widget.active_window]
+title_scroll = "on_hover"
+
+[widget.beszel]
+type = "heaven/beszel:bar"
+
+[widget.brightness]
+enabled = false
+
+[widget.cpu]
+visualization = "none"
+
+[widget.input_volume]
+show_label = false
+
+[widget.kuma-status]
+bar_label = ""
+glyph = "brand-cloudflare"
+type = "nightwatch75/kuma-status:kuma-status"
+
+[widget.launcher]
+custom_image = "/run/current-system/sw/share/icons/hicolor/scalable/apps/nix-snowflake.svg"
+
+[widget.media]
+enabled = false
+
+[widget.mini-docker]
+type = "8bury/mini-docker:mini-docker"
+
+[widget.network]
+interactive = false
+show_label = false
+show_vpn_label = true
+
+[widget.ram]
+visualization = "none"
+
+[widget.spacer_2]
+length = 10
+type = "spacer"
+
+[widget.temp]
+visualization = "none"
+
+[widget.volume]
+show_label = false
+
+[widget.wallpaper]
+enabled = false
+
+[widget.widget]
+type = "oldirtty/color_picker:widget"
+
+[widget.workspaces]
+active_pill_size = 1.2000000000000002
+empty_color = "tertiary"
+occupied_color = "on_surface_variant"
+scale = 1.1000000000000001
+style = "minimal"

@@ -1,0 +1,209 @@
+{
+  "app": {
+    "name": "Beszel Scout"
+  },
+  "settings": {
+    "hub_url": {
+      "label": "Hub URL",
+      "description": "Base URL of the Beszel hub, for example https://beszel.lan. Plain http sends the password unencrypted, so use https unless the hub is only reachable on a network you trust."
+    },
+    "email": {
+      "label": "Account email",
+      "description": "Email of a Beszel user that can read the systems. A read-only account is recommended."
+    },
+    "password_file": {
+      "label": "Password file",
+      "description": "Path to a file holding the account password. The file is read on each sign-in. Set its permissions to 600."
+    },
+    "refresh_seconds": {
+      "label": "Refresh interval",
+      "description": "Seconds between hub requests while monitoring is running. Minimum 10."
+    },
+    "insecure_tls": {
+      "label": "Skip TLS verification",
+      "description": "Accept self-signed certificates. Turn this on only for a hub you control."
+    },
+    "bar_glyph": {
+      "label": "Bar icon",
+      "description": "Icon shown before the up and down counts."
+    },
+    "notify_on_down": {
+      "label": "Notify on status change",
+      "description": "Show a notification when a system goes down or comes back up."
+    }
+  },
+  "errors": {
+    "no_hub": "Enter the hub URL in plugin settings.",
+    "no_email": "Enter the account email in plugin settings.",
+    "no_password_file": "Choose a password file in plugin settings.",
+    "password_unreadable": "Cannot read the password file: {detail}",
+    "password_empty": "The password file is empty.",
+    "unreachable": "Cannot reach the hub. Check the URL, network or VPN.",
+    "sign_in_failed": "Sign-in failed: {detail}",
+    "no_token": "The hub did not return a session.",
+    "request_failed": "The hub returned an error: {detail}",
+    "bad_response": "The hub sent a response the plugin cannot read.",
+    "encode": "Could not prepare the sign-in request.",
+    "timeout": "The hub did not respond in time.",
+    "partial": "Some details did not load for {systems}. Showing what the hub returned."
+  },
+  "bar": {
+    "stopped": "Monitoring is off",
+    "waiting": "Waiting for the first refresh",
+    "updated": "Updated {time}",
+    "error": "Error: {message}",
+    "hint": "Right-click to start or stop monitoring",
+    "high_disk": "Disk high",
+    "failed_services": "Failed services",
+    "more": "+{count} more"
+  },
+  "status": {
+    "up": "Up",
+    "down": "Down",
+    "paused": "Paused",
+    "pending": "Pending"
+  },
+  "chips": {
+    "all": "All ({count})",
+    "down": "Down {count}",
+    "disk": "Disk {threshold}%+ {count}",
+    "services": "Failed services {count}",
+    "updates": "Updates {count}"
+  },
+  "panel": {
+    "not_connected": "Not connected",
+    "stopped_status": "Monitoring is off. No requests are sent.",
+    "waiting_status": "Waiting for the first sync",
+    "updated_status": "Updated {time} · every {seconds}s",
+    "error_status": "Last refresh failed",
+    "start": "Start monitoring",
+    "stop": "Stop monitoring",
+    "refresh": "Refresh now",
+    "open_hub": "Open the Beszel hub",
+    "open_system_in_hub": "Open this system in the Beszel hub",
+    "open_detail": "Open system details",
+    "settings": "Plugin settings",
+    "back": "Back",
+    "stopped_notice": "Monitoring is off. Nothing is fetched until you start it.",
+    "setup_title": "Connect a Beszel hub",
+    "setup_hub": "Hub URL",
+    "setup_email": "Account email of a read-only user",
+    "setup_password": "Password file",
+    "open_settings": "Open settings",
+    "waiting_systems": "Waiting for the hub to report systems.",
+    "no_match": "No systems match this filter.",
+    "stale_suffix": "Showing the last successful data from {time}.",
+    "last_update": "Last update {time}",
+    "refresh_every": "Refreshes every {seconds}s",
+    "monitoring_off": "Monitoring is off",
+    "no_data": "No data yet"
+  },
+  "row": {
+    "cores": "{count} vCPU",
+    "uptime": "up {value}",
+    "load": "load {value}",
+    "disk_high": "Disk {value}",
+    "failed_services": "{count} failed",
+    "updates": "{count} updates"
+  },
+  "detail": {
+    "tabs": {
+      "overview": "Overview",
+      "disks": "Disks",
+      "network": "Network",
+      "containers": "Containers",
+      "services": "Services"
+    },
+    "cpu": "CPU",
+    "ram": "RAM",
+    "disk": "Disk",
+    "swap": "Swap",
+    "core": "Core {index}",
+    "loading": "Loading…",
+    "section_identity": "System",
+    "section_live": "Now",
+    "section_status": "Status",
+    "section_trends": "Last hour",
+    "section_cores": "CPU cores",
+    "section_disk_io": "Disk",
+    "section_interfaces": "Network interfaces",
+    "hostname": "Hostname",
+    "os": "OS",
+    "kernel": "Kernel",
+    "cpu_model": "CPU model",
+    "cores": "Cores",
+    "cores_value": "{cores} cores, {threads} threads",
+    "memory": "Memory",
+    "agent": "Agent version",
+    "connection": "Connection",
+    "last_seen": "Last update",
+    "temperature": "Temperature",
+    "load": "Load (1, 5, 15 min)",
+    "uptime": "Uptime",
+    "containers": "Containers",
+    "services": "Services",
+    "services_value": "{total} total, {failed} failed",
+    "updates": "Updates",
+    "updates_value": "{total} pending, {security} security",
+    "battery": "Battery",
+    "wifi": "Wi-Fi",
+    "journal": "Journal access",
+    "yes": "Yes",
+    "no": "No",
+    "trend_cpu": "CPU",
+    "trend_ram": "RAM",
+    "trend_network": "Network",
+    "disk_read": "Read rate",
+    "disk_write": "Write rate",
+    "disk_utilisation": "Utilisation",
+    "disk_read_latency": "Read latency",
+    "disk_write_latency": "Write latency",
+    "disk_total_read": "Total read",
+    "disk_total_written": "Total written",
+    "upload": "Upload",
+    "download": "Download",
+    "total_sent": "Total sent",
+    "total_received": "Total received",
+    "no_interfaces": "No network interfaces reported.",
+    "name": "Name",
+    "sent": "Sent",
+    "received": "Received",
+    "state": "State",
+    "sub_state": "Sub-state",
+    "memory_column": "Memory",
+    "containers_empty": "No containers reported.",
+    "services_empty": "No services reported."
+  },
+  "connections": {
+    "none": "None",
+    "ssh": "SSH",
+    "websocket": "WebSocket",
+    "unknown": "Unknown"
+  },
+  "states": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "failed": "Failed",
+    "activating": "Activating",
+    "deactivating": "Deactivating",
+    "reloading": "Reloading",
+    "unknown": "Unknown"
+  },
+  "subs": {
+    "dead": "Dead",
+    "running": "Running",
+    "exited": "Exited",
+    "failed": "Failed",
+    "unknown": "Unknown"
+  },
+  "notify": {
+    "down": {
+      "title": "{name} is down",
+      "body": "The hub can no longer see {name}."
+    },
+    "up": {
+      "title": "{name} is back",
+      "body": "{name} is reporting again."
+    }
+  }
+}
