@@ -22,41 +22,33 @@
           "window_drag": true
         },
         {
-          "id": "sidebar-lists",
-          "type": "column",
+          "id": "sidebar-tabs",
+          "type": "block",
+          "content": {
+            "mod": "sidebar-tabs"
+          },
+          "size": {
+            "px": 30
+          }
+        },
+        {
+          "id": "sidebar-stack",
+          "type": "stack",
+          "active": "spaces",
           "children": [
             {
               "id": "spaces",
               "type": "block",
               "content": {
                 "mod": "spaces-square"
-              },
-              "size": {
-                "weight": 3
-              },
-              "min": 90
+              }
             },
             {
-              "id": "t3-threads",
+              "id": "inbox",
               "type": "block",
               "content": {
-                "mod": "t3-threads"
-              },
-              "size": {
-                "weight": 1
-              },
-              "min": 37
-            },
-            {
-              "id": "agents",
-              "type": "block",
-              "content": {
-                "mod": "agents-collapsible"
-              },
-              "size": {
-                "px": 37
-              },
-              "min": 37
+                "mod": "inbox"
+              }
             },
             {
               "id": "t3-limits",
@@ -64,13 +56,9 @@
               "content": {
                 "mod": "t3-limits",
                 "props": {
-                  "node": "t3-limits"
+                  "embedded": true
                 }
-              },
-              "size": {
-                "px": 37
-              },
-              "min": 37
+              }
             }
           ]
         },

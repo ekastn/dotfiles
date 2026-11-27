@@ -788,8 +788,9 @@ export default class Limits extends View {
 
   // The sidebar block shares space equally (weight: 1) when expanded, folds to 37px, and hides when empty.
   fit() {
+    this.publishSummary();
     const node = props()?.node;
-    if (!node) return;
+    if (!node || props()?.embedded) return;
     const list = this.entries();
     const n = list.length;
     const target = !n ? "hidden" : this.collapsed ? "collapsed" : "expanded";
@@ -800,6 +801,21 @@ export default class Limits extends View {
       run("layout.resize", target === "collapsed" ? { id: node, px: HEAD + 1 } : { id: node, weight: 1 });
     }
     this.fitState = target;
+  }
+
+  publishSummary() {
+    const now = Date.now();
+    const groups = this.entries();
+    const top = groups
+      .map((g) => ({ p: g.provider, w: tightest(g.windows, now) }))
+      .filter((x) => x.w)
+      .reduce((a, b) => (!a || usedNow(b.w, now) > usedNow(a.w, now) ? b : a), null);
+    if (!top) return;
+    const used = Math.round(usedNow(top.w, now));
+    const rem = Math.max(0, Math.min(100, 100 - used));
+    const cur = shared("usage.summary");
+    if (cur && cur.used === used && cur.rem === rem && cur.provider === top.p.key) return;
+    setShared("usage.summary", { used, rem, provider: top.p.key, label: top.p.label });
   }
 
   // A press on the open row's trigger closes its card. The card's own outside-press close can land first in that
@@ -886,7 +902,7 @@ export default class Limits extends View {
   }
 
   render(cx) {
-    const t = theme(), now = Date.now(), sidebar = Boolean(props()?.node);
+    const t = theme(), now = Date.now(), embedded = Boolean(props()?.embedded), sidebar = Boolean(props()?.node) || embedded;
     const tone = (used) => (used >= NEAR ? t.blocked : used >= WARN ? t.ansi3 : null);
     const colorOf = (p) => (p.color === null ? t.foreground : t[p.color] ?? p.color);
     const icon = (p, size) => (p.tint ? svg(p.icon).size(size).text_color(colorOf(p)) : image(p.icon).w(size).h(size)).flex_none();
@@ -961,7 +977,16 @@ export default class Limits extends View {
     };
 
     const groups = this.entries();
-    if (!groups.length) return div().id("limits");
+    if (!groups.length) {
+      if (!embedded) return div().id("limits");
+      return v_flex().id("limits").size_full().min_h(0).bg(t.chrome).text_size(12)
+        .child(
+          h_flex().id("limits-subbar").h(28).px(8).items_center().justify_between().border_b(1).border_color(t.border)
+            .child(div().text_size(11).text_color(t.dim).child("Usage · % left"))
+            .child(link("limits-refresh", "↻", (cx) => this.refresh(cx))),
+        )
+        .child(div().px(10).py(12).text_size(11.5).text_color(t.dim).child(this.busy ? "Reading usage limits…" : "No usage limits detected."));
+    }
     if (!sidebar) {
       const rows = this.rows();
       if (!rows.length) return div().id("limits");
@@ -1016,6 +1041,16 @@ export default class Limits extends View {
           }),
         );
     };
+
+    if (embedded) {
+      return v_flex().id("limits").size_full().min_h(0).bg(t.chrome).text_size(13)
+        .child(
+          h_flex().id("limits-subbar").h(28).px(8).flex_none().items_center().justify_between().border_b(1).border_color(t.border)
+            .child(div().text_size(10.5).text_color(t.dim).child("Usage · % left"))
+            .child(link("limits-refresh", "↻", (cx) => this.refresh(cx))),
+        )
+        .child(v_flex().id("limits-body").flex_1().min_h(0).px(8).pt(6).pb(FOOT).gap(GRP_GAP).overflow_y_scrollbar().mode("always").children(groups.map(group)));
+    }
 
     return v_flex().id("limits").size_full().min_h(0).bg(t.chrome).border_t(1).border_color(t.border).text_size(13)
       .child(
