@@ -1,1 +1,6 @@
 tmux/.config/tmux/plugins/
+herdr-app/**/.cache/
+herdr-app/**/gpui-kit.d.ts
+herdr-app/**/herdr.d.ts
+herdr-app/**/jsconfig.json
+herdr-app/**/*.error
