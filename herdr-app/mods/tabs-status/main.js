@@ -196,7 +196,6 @@ export default class Tabs extends View {
       .on_scroll_wheel(e => this.wheel(e))
       .when(Boolean(space?.name), el => el.child(
         h_flex().id("space-badge").h_full().flex_none().items_center().bg(t.selected).border_r(1).border_color(t.border)
-          .child(div().w(3).h_full().flex_none().bg(t.accent))
           .child(h_flex().px(9).items_center().child(
             div().max_w(150).truncate().text_size(12).font_bold().text_color(t.accent).child(space.name),
           )),

@@ -1,6 +1,15 @@
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { closeOverlay, focused, hc, nextCommand, props, run, theme } from "herdr";
+import { closeOverlay, focused, hc, layout, nextCommand, props, run, theme } from "herdr";
+
+function findNode(node, id) {
+  if (node?.id === id) return node;
+  for (const child of node?.children ?? []) {
+    const found = findNode(child, id);
+    if (found) return found;
+  }
+  return null;
+}
 
 // Edit these two things to make the example yours. Only repeatable actions
 // start a timer: the first key after Ctrl+B can take as long as you like.
@@ -29,6 +38,9 @@ const BINDINGS = [
   ["K", "Previous space", "space.prev", {}, true],
   ["L", "Last space", "tabs-status.last-space"],
   ["a", "Go to space/tab", "mod.open", { name: "picker-square" }],
+  ["s", "Sidebar: Spaces", "layout.select", { stack: "sidebar-stack", child: "spaces" }],
+  ["i", "Sidebar: Inbox", "layout.select", { stack: "sidebar-stack", child: "inbox" }],
+  ["u", "Sidebar: Usage", "layout.select", { stack: "sidebar-stack", child: "t3-limits" }],
   ["z", "Zoom pane", "pane.zoom"],
   ["d", "Minimize window", "window.minimize"],
   ...Array.from({ length: 10 }, (_, i) => [String(i), `Tab ${i === 0 ? 10 : i}`, "tab.select", { index: i === 0 ? 10 : i }]),
@@ -106,6 +118,9 @@ export default class TmuxPrefix extends View {
     }
     const [, , command, args = {}, repeatable = false] = binding;
     if (!repeatable) this.dismiss();
+    if (command === "layout.select" && args?.stack === "sidebar-stack" && findNode(layout(), "sidebar")?.hidden) {
+      run("layout.show", { id: "sidebar" });
+    }
     run(command, args);
     if (repeatable) {
       this.repeat = true;

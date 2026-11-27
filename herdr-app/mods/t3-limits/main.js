@@ -588,6 +588,7 @@ export default class Limits extends View {
     } catch {}
     this.present = new Set(Object.keys(this.state).map((k) => k.split(":")[0]));
     this.collapsed = localStorage.getItem("collapsed") === "true";
+    this.usageMode = localStorage.getItem("usageMode") === "used" ? "used" : "left";
     // The open card's provider, the one being given a new account, and the account a confirm will remove.
     this.openKey = null;
     this.adding = null;
@@ -913,10 +914,11 @@ export default class Limits extends View {
         .replace("5-hour", "5h")
         .replace("Weekly", "Wk")
         .replace(/\s*·\s*/g, " ");
-    const bar = (p, w, h) => {
+    const bar = (p, w, h, showUsed = false) => {
       const used = usedNow(w, now), rem = remNow(w);
+      const pct = showUsed ? used : rem;
       return div().flex_1().min_w(0).h(h).bg(t.border).overflow_hidden()
-        .child(div().h_full().bg(tone(used) ?? colorOf(p)).w(`${Math.round(rem)}%`).transition("width", { duration: 300, easing: "ease-out" }));
+        .child(div().h_full().bg(tone(used) ?? colorOf(p)).w(`${Math.round(pct)}%`).transition("width", { duration: 300, easing: "ease-out" }));
     };
     const link = (id, text, act) => div().id(id).h(20).px(6).flex().flex_none().items_center().text_size(11).text_color(t.muted)
       .hover((st) => st.bg(t.hover).text_color(t.foreground)).role("button")
@@ -976,15 +978,59 @@ export default class Limits extends View {
         .trigger(trigger).content(card(p));
     };
 
+    const shortAge = (ms) => {
+      if (!ms) return "";
+      const m = Math.floor((now - ms) / MINUTE);
+      return m < 1 ? "now" : duration(now - ms);
+    };
+    const showUsed = this.usageMode === "used";
+    const subbar = (newest) => h_flex()
+      .id("limits-subbar")
+      .h(28)
+      .px(8)
+      .gap(4)
+      .flex_none()
+      .items_center()
+      .border_b(1)
+      .border_color(t.border)
+      .child(
+        h_flex()
+          .gap(2)
+          .items_center()
+          .children(
+            [["left", "Left"], ["used", "Used"]].map(([id, label]) => {
+              const on = this.usageMode === id;
+              return div()
+                .id(`limits-mode-${id}`)
+                .h(20)
+                .px(6)
+                .flex()
+                .items_center()
+                .text_size(10.5)
+                .cursor_pointer()
+                .bg(on ? t.selected : t.chrome)
+                .text_color(on ? t.foreground : t.dim)
+                .hover((s) => s.bg(t.hover).text_color(t.foreground))
+                .on_click((_e, cx) => {
+                  this.usageMode = id;
+                  localStorage.setItem("usageMode", id);
+                  cx.notify();
+                })
+                .child(label);
+            }),
+          ),
+      )
+      .child(div().flex_1())
+      .when(newest > 0, (el) =>
+        el.child(div().text_size(10).text_color(t.dim).child(ago(newest, now))),
+      )
+      .child(link("limits-refresh", "↻", (cx) => this.refresh(cx)));
+
     const groups = this.entries();
     if (!groups.length) {
       if (!embedded) return div().id("limits");
       return v_flex().id("limits").size_full().min_h(0).bg(t.chrome).text_size(12)
-        .child(
-          h_flex().id("limits-subbar").h(28).px(8).items_center().justify_between().border_b(1).border_color(t.border)
-            .child(div().text_size(11).text_color(t.dim).child("Usage · % left"))
-            .child(link("limits-refresh", "↻", (cx) => this.refresh(cx))),
-        )
+        .child(subbar(0))
         .child(div().px(10).py(12).text_size(11.5).text_color(t.dim).child(this.busy ? "Reading usage limits…" : "No usage limits detected."));
     }
     if (!sidebar) {
@@ -1042,14 +1088,73 @@ export default class Limits extends View {
         );
     };
 
-    if (embedded) {
-      return v_flex().id("limits").size_full().min_h(0).bg(t.chrome).text_size(13)
+    const cardGroup = (g) => {
+      const p = g.provider;
+      const wins = g.windows ?? [];
+      const who = g.accountFull ? `${p.label} (${g.accountFull})` : p.label;
+      const tip = g.checkedAt
+        ? `${who} · Read ${ago(g.checkedAt, now)}${g.error ? ` (${g.error})` : ""} · click to refresh`
+        : `${who} · click to refresh`;
+      const ageText = shortAge(g.checkedAt);
+      return v_flex()
+        .id(`limits-grp-${g.key}`)
+        .flex_none()
+        .bg(t.raised)
+        .border(1)
+        .border_color(t.border)
+        .px(8)
+        .py(7)
+        .gap(6)
         .child(
-          h_flex().id("limits-subbar").h(28).px(8).flex_none().items_center().justify_between().border_b(1).border_color(t.border)
-            .child(div().text_size(10.5).text_color(t.dim).child("Usage · % left"))
-            .child(link("limits-refresh", "↻", (cx) => this.refresh(cx))),
+          h_flex()
+            .id(`limits-grp-head-${g.key}`)
+            .gap(6)
+            .items_center()
+            .cursor_pointer()
+            .hover((s) => s.bg(t.selected))
+            .tooltip(tip)
+            .on_click((_e, cx) => {
+              if (!(g.checkedAt > now - CLICK_GAP)) this.refresh(cx, g.refreshKey);
+            })
+            .child(icon(p, 13))
+            .child(div().flex_none().text_size(11.5).font_semibold().text_color(t.foreground).child(p.label))
+            .when(Boolean(g.account), (el) =>
+              el.child(div().flex_1().min_w(0).truncate().text_size(10.5).text_color(t.dim).child(g.account)),
+            )
+            .when(!g.account, (el) => el.child(div().flex_1()))
+            .when(Boolean(g.error), (el) => el.child(div().text_size(10).text_color(t.ansi1).child("err")))
+            .when(!g.error && Boolean(ageText), (el) => el.child(div().flex_none().text_size(10).text_color(t.dim).child(ageText))),
         )
-        .child(v_flex().id("limits-body").flex_1().min_h(0).px(8).pt(6).pb(FOOT).gap(GRP_GAP).overflow_y_scrollbar().mode("always").children(groups.map(group)));
+        .children(
+          wins.map((w) => {
+            const used = usedNow(w, now), rem = remNow(w);
+            const shownPct = Math.round(showUsed ? used : rem);
+            const reset = resetsIn(w, now);
+            const resetTip = w.resetsAt !== null
+              ? `${w.label}: ${Math.round(rem)}% left · ${w.resetsAt <= now ? `Reset ${exactTime(w.resetsAt)}` : `Resets in ${reset} · ${exactTime(w.resetsAt)}`}`
+              : `${w.label}: ${Math.round(rem)}% left`;
+            return v_flex()
+              .id(`limits-${g.key}-${w.id}`)
+              .gap(3)
+              .tooltip(resetTip)
+              .child(
+                h_flex()
+                  .gap(6)
+                  .items_baseline()
+                  .child(div().flex_1().min_w(0).truncate().text_size(10.5).text_color(t.muted).child(shortLabel(w.label)))
+                  .when(Boolean(reset), (el) => el.child(div().flex_none().text_size(10).text_color(t.dim).child(reset)))
+                  .child(div().flex_none().text_size(10.5).font_medium().text_color(tone(used) ?? t.foreground).child(`${shownPct}%`)),
+              )
+              .child(h_flex().child(bar(p, w, 3, showUsed)));
+          }),
+        );
+    };
+
+    if (embedded) {
+      const newest = Math.max(0, ...groups.map((g) => g.checkedAt ?? 0));
+      return v_flex().id("limits").size_full().min_h(0).bg(t.chrome).text_size(12.5)
+        .child(subbar(newest))
+        .child(v_flex().id("limits-body").flex_1().min_h(0).p(6).gap(6).overflow_y_scrollbar().mode("always").children(groups.map(cardGroup)));
     }
 
     return v_flex().id("limits").size_full().min_h(0).bg(t.chrome).border_t(1).border_color(t.border).text_size(13)

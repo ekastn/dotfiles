@@ -73,7 +73,7 @@ function gitMeta(g, tree, name) {
     const text = a.toLowerCase();
     return text === fullName || text === label;
   };
-  const branch = same(raw) || raw === "master" || raw === "main" ? "" : raw;
+  const branch = same(raw) ? "" : raw;
   const repo = tree || same(g.name) ? "" : g.name;
   const whereText = [repo, branch].filter(Boolean).join(" \u00b7 ");
   if (!whereText && g.ahead <= 0 && g.behind <= 0) return null;

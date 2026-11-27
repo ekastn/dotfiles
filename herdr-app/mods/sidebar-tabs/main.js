@@ -158,10 +158,8 @@ export default class SidebarTabs extends View {
         .items_center()
         .justify_center()
         .cursor_pointer()
-        .bg(on ? t.raised : t.chrome)
-        .border_b(2)
-        .border_color(on ? t.accent : t.border)
-        .hover((s) => s.bg(on ? t.raised : t.hover).text_color(t.foreground))
+        .bg(on ? t.selected : t.chrome)
+        .hover((s) => s.bg(on ? t.selected : t.hover).text_color(t.foreground))
         .on_click(() => run("layout.select", { stack: STACK_ID, child: id }))
         .child(div().text_size(11.5).font_medium().text_color(on ? t.foreground : t.muted).truncate().child(label))
         .when(Boolean(badgeEl), (el) => el.child(badgeEl));
