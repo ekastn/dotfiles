@@ -8,7 +8,14 @@
     };
   };
 
-  # Disable DynamicUser so Kanata runs as root and can access /dev/uinput despite Steam uaccess ACLs
-  systemd.services.kanata-dune.serviceConfig.DynamicUser = lib.mkForce false;
+  systemd.services.kanata-dune.serviceConfig = {
+    # Disable DynamicUser so Kanata runs as root and can access /dev/uinput despite Steam uaccess ACLs
+    DynamicUser = lib.mkForce false;
+
+    Restart = "on-failure";
+    RestartSec = 2;
+    StartLimitIntervalSec = 60;
+    StartLimitBurst = 10;
+  };
 }
 

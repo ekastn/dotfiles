@@ -69,7 +69,6 @@ in
     export XCURSOR_SIZE=24
     export HYPRCURSOR_THEME=breeze_cursors
     export HYPRCURSOR_SIZE=24
-    export NOCTALIA_CONFIG_HOME=/etc
   '';
   xdg.icons.enable = true;
   xdg.icons.fallbackCursorThemes = [ "breeze_cursors" ];
@@ -98,9 +97,6 @@ in
       RestartSec = "3s";
     };
   };
-
-  environment.etc."noctalia/config.toml".source = ./hyprland/noctalia.toml;
-  environment.etc."noctalia/palettes/dune.json".source = ./hyprland/palette.json;
 
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk pkgs.kdePackages.kwallet ];
   xdg.portal.config.hyprland = {

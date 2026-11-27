@@ -8,6 +8,7 @@
 
   environment.systemPackages = with pkgs; [
     vscode
+    zed-editor
     gh
     lazygit
     lazydocker

@@ -14,7 +14,7 @@ in
   };
 
   environment.systemPackages = [
-    unstable.t3code
+    #unstable.t3code
     antigravity.google-antigravity-cli
     antigravity.default
   ];
