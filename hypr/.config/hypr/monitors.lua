@@ -1,4 +1,6 @@
 -- Monitors and hotplug
+-- hl.monitor({ output = "", mode = "preferred", mirror = "eDP-1", position = "auto", scale = "auto" })
+
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1.25 })
 hl.monitor({ output = "desc:Xiaomi Corporation P24FBA-RAGL", mode = "1920x1080@100", position = "auto", scale = 1 })

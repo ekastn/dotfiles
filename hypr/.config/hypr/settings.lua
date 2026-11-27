@@ -4,7 +4,7 @@ hl.config({
 		gaps_in = 0,
 		gaps_out = 0,
 		border_size = 1,
-		layout = 'dwindle',
+		layout = "dwindle",
 		col = {
 			active_border = "rgba(ffc799a2)",
 			inactive_border = "rgba(36544ca2)",
@@ -14,17 +14,21 @@ hl.config({
 	decoration = { rounding = 0 },
 
 	animations = { enabled = true },
-	
+
 	input = {
 		kb_layout = "us",
 		follow_mouse = 1,
 		touchpad = {
 			natural_scroll = true,
-			scroll_factor = 0.3,
+			-- scroll_factor = 0.3,
 		},
 	},
 
-	cursor = { zoom_detached_camera = true, zoom_rigid = false },
+	cursor = {
+		zoom_detached_camera = true,
+		zoom_rigid = false,
+		zoom_disable_aa = false, -- true for disable antialias while zooming
+	},
 	dwindle = { preserve_split = true },
 	binds = {
 		allow_workspace_cycles = true,
@@ -35,7 +39,7 @@ hl.config({
 		auto_group = true,
 		group_on_movetoworkspace = true,
 		col = {
-			border_active = "rgba(99ffe4cc)",
+			border_active = "rgba(b85e14cc)",
 			border_inactive = "rgba(36544ca2)",
 			border_locked_active = "rgba(99ffe4cc)",
 			border_locked_inactive = "rgba(36544ca2)",
@@ -73,7 +77,7 @@ hl.animation({ leaf = "zoomFactor", enabled = true, speed = 2, bezier = "default
 
 -- Startup
 hl.on("hyprland.start", function()
-	hl.exec_cmd("env NOCTALIA_CONFIG_HOME=/etc noctalia --daemon")
+	hl.exec_cmd("noctalia --daemon")
 end)
 
 -- Touchpad gestures
