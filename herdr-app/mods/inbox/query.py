@@ -27,10 +27,18 @@ WITH latest_run AS (
   FROM orchestration_v2_projection_runs r
 ),
 pending_req AS (
-  SELECT thread_id, COUNT(*) AS pending_count, MIN(kind) AS pending_kind
-  FROM orchestration_v2_projection_runtime_requests
-  WHERE status = 'pending'
-  GROUP BY thread_id
+  SELECT target_id AS thread_id, COUNT(*) AS pending_count, MIN(kind) AS pending_kind
+  FROM (
+    SELECT r.thread_id AS target_id, r.kind
+    FROM orchestration_v2_projection_runtime_requests r
+    WHERE r.status = 'pending'
+    UNION ALL
+    SELECT s.thread_id AS target_id, r.kind
+    FROM orchestration_v2_projection_runtime_requests r
+    JOIN orchestration_v2_projection_subagents s ON s.child_thread_id = r.thread_id
+    WHERE r.status = 'pending'
+  )
+  GROUP BY target_id
 ),
 active_sub AS (
   SELECT thread_id, COUNT(*) AS sub_count
@@ -112,7 +120,10 @@ for r in conn.execute(sql).fetchall():
     last_visited_at = payload.get("lastVisitedAt")
 
     is_pending = pending_count > 0
-    is_working = run_status == "running" and not is_pending
+    is_working = (
+        run_status in ("running", "queued", "starting", "preparing", "waiting")
+        or sub_count > 0
+    ) and not is_pending
 
     is_settled = False
     if not is_pending and not is_working and not pinned_at:

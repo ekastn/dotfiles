@@ -145,6 +145,8 @@ export default class SidebarTabs extends View {
         .child(svg(icon).size(13).text_color(urgentCount > 0 ? t.blocked : t.foreground));
     }
 
+    const fade = (c, alpha = "80") => (typeof c === "string" && c.length === 7 ? `${c}${alpha}` : c);
+    const inactiveColor = fade(t.dim, "80");
     const tab = (id, label, badgeEl, isLast = false, flexGrow = 1) => {
       const on = active === id;
       return h_flex()
@@ -153,7 +155,7 @@ export default class SidebarTabs extends View {
         .when(flexGrow !== 1, (el) => el.flex_grow(flexGrow))
         .min_w(0)
         .h_full()
-        .px(6)
+        .px(9)
         .gap(5)
         .items_center()
         .justify_center()
@@ -161,7 +163,7 @@ export default class SidebarTabs extends View {
         .bg(on ? t.selected : t.chrome)
         .hover((s) => s.bg(on ? t.selected : t.hover).text_color(t.foreground))
         .on_click(() => run("layout.select", { stack: STACK_ID, child: id }))
-        .child(div().text_size(11.5).font_medium().text_color(on ? t.foreground : t.muted).truncate().child(label))
+        .child(div().text_size(12).when(on, (el) => el.font_medium()).text_color(on ? t.foreground : inactiveColor).truncate().child(label))
         .when(Boolean(badgeEl), (el) => el.child(badgeEl));
     };
 

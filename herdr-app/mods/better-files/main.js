@@ -32,7 +32,7 @@ import { keyMethods } from "./views/keys.js";
 import { viewerMethods } from "./views/viewer.js";
 import { contextMenuMethods } from "./views/context-menu.js";
 
-const DEFAULT_SETTINGS = { refresh: { tree: "10s", file: "2s" }, editors: [], fileManager: { name: "", command: [] }, gutter: true, markdown: "preview" };
+const DEFAULT_SETTINGS = { refresh: { tree: "10s", file: "2s" }, editors: [], fileManager: { name: "", command: [] }, gutter: false, markdown: "preview" };
 const SYNC_MS = 300;
 const CLEANUP_KEY = "better-files.cleanup";
 const CLEANUP_OVERFLOW = "better-files.cleanupOverflow";
@@ -75,7 +75,7 @@ class BetterFiles extends View {
     if (this.viewerId) cacheOwners.add(this.viewerId);
     this.viewerSpace = p.space;
     this.viewerFile = p.file;
-    this.gutterOn = true;
+    this.gutterOn = false;
     this.markdownDefault = DEFAULT_SETTINGS.markdown;
     this.hunks = [];
     this.openHunks = new Set();

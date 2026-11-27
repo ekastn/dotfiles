@@ -135,7 +135,7 @@ class Sidebar {
   constructor(cx) {
     this.handle = cx.focus_handle();
     this.scrolls = Object.fromEntries(PANELS.map((p) => [p.id, VirtualListScrollHandle.new()]));
-    this.folded = new Set(shared("smart-git:folded") ?? []);
+    this.folded = new Set(shared("smart-git:folded") ?? ["branches", "commits", "stash"]);
     this.tabs = { status: "status", files: "files", branches: "branches", commits: "commits", stash: "stash", ...(shared("smart-git:tabs") ?? {}) };
     this.stack = []; this.panel = "files"; this.collapsed = new Set(); this.copied = [];
     this.tree = shared("smart-git:tree") ?? true;
@@ -1455,10 +1455,13 @@ class Sidebar {
           .child(icon(open ? "chevron-down" : "chevron-right").size(11).flex_none().text_color(t.dim)));
       const el = v_flex().when(n > 2, (e) => e.border_t(1).border_color(t.border)).child(header);
       if (!open) return el.flex_none();
+      const hasLaterOpen = PANELS.slice(n).some((q) => !this.folded.has(q.id));
       const filterBox = div().mx(10).mb(4).h(30).flex_none().px(10).flex().items_center().border_1().border_color(this.filtering ? t.accent : t.border)
         .on_mouse_down("left", (_e, cx) => cx.stop_propagation()).child(Input.new(this.filter).h_full().text_size(12));
-      if (!rows.length) return el.flex_none().when(filter > 0, (e) => e.child(filterBox)).child(div().px(14).pb(8).text_size(12).text_color(t.dim).child(this.empty(view)));
-      return el.flex_1().min_h(HEAD + Math.min(rows.length, 3) * ROW + 8 + filter).max_h(HEAD + rows.length * ROW + 8 + filter)
+      if (!rows.length) return (hasLaterOpen ? el.flex_none() : el.flex_1().min_h(HEAD + 36 + filter))
+        .when(filter > 0, (e) => e.child(filterBox)).child(div().px(14).pb(8).text_size(12).text_color(t.dim).child(this.empty(view)));
+      return el.flex_1().min_h(HEAD + Math.min(rows.length, 3) * ROW + 8 + filter)
+        .when(hasLaterOpen, (e) => e.max_h(HEAD + rows.length * ROW + 8 + filter))
         .when(filter > 0, (e) => e.child(filterBox))
         // A virtual list placed absolutely, its size from the section: only the rows on screen are built.
         // The list reports a click's row, not its click count: the press before it says (`clicks`).

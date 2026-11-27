@@ -79,6 +79,12 @@
   },
   "layout:heaven": {
     "ctrl-?": "mod.open:help-square",
+    "ctrl-!": "tabs-status.sidebar-spaces",
+    "ctrl-@": "tabs-status.sidebar-inbox",
+    "ctrl-#": "tabs-status.sidebar-usage",
+    "ctrl-shift-!": "tabs-status.sidebar-spaces",
+    "ctrl-shift-@": "tabs-status.sidebar-inbox",
+    "ctrl-shift-#": "tabs-status.sidebar-usage",
     "ctrl-shift-1": "tabs-status.sidebar-spaces",
     "ctrl-shift-2": "tabs-status.sidebar-inbox",
     "ctrl-shift-3": "tabs-status.sidebar-usage",

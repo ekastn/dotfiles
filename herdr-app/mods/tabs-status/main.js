@@ -206,12 +206,14 @@ export default class Tabs extends View {
     this.syncPanel(space, panel, body, syncEnabled);
     const panelButton = (id, label, icon) => {
       const on = panel && !panel.hidden && body?.active === id;
-      return h_flex().id(`panel-${id}`).h_full().px(9).gap(5).flex_none().items_center()
+      return div().id(`panel-${id}`).w(28).h_full().flex_none().flex().items_center().justify_center()
         .border_l(1).border_color(t.border)
-        .text_size(11.5).bg(on ? t.selected : t.chrome).text_color(on ? t.foreground : t.muted)
-        .hover(s => s.bg(t.hover).text_color(t.foreground)).on_mouse_down("left", stop)
+        .bg(on ? t.selected : t.chrome).text_color(on ? t.foreground : t.muted)
+        .hover(s => s.bg(t.hover).text_color(t.foreground))
+        .tooltip(label)
+        .on_mouse_down("left", stop)
         .on_click(() => this.togglePanel(id))
-        .child(svg(icon).size(12)).child(label);
+        .child(svg(icon).size(13));
     };
     const machineText = space?.machine ?? "local";
     return h_flex().size_full().min_w(0).pl(lightsPadding).items_stretch().bg(t.chrome)
